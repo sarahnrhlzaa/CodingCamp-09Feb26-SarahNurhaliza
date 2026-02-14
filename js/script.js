@@ -28,11 +28,24 @@ if (contactForm) {
         // Clear previous error messages
         clearErrors();
         
+        // Get form field elements
+        const nameField = document.getElementById('name');
+        const emailField = document.getElementById('email');
+        const phoneField = document.getElementById('phone');
+        const messageField = document.getElementById('message');
+        
+        // Check if all fields exist
+        if (!nameField || !emailField || !phoneField || !messageField) {
+            console.error('Form fields not found! Check your HTML IDs.');
+            alert('Error: Form fields not properly configured. Please check the console.');
+            return;
+        }
+        
         // Get form values
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const phone = document.getElementById('phone').value.trim();
-        const message = document.getElementById('message').value.trim();
+        const name = nameField.value.trim();
+        const email = emailField.value.trim();
+        const phone = phoneField.value.trim();
+        const message = messageField.value.trim();
         
         // Validation flags
         let isValid = true;
@@ -152,7 +165,7 @@ function displayResult(name, email, phone, message) {
             <p><strong>Email:</strong> ${email}</p>
             <p><strong>Phone Number:</strong> ${phone}</p>
             <p><strong>Message:</strong> ${message}</p>
-            <p style="margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--border-color); color: var(--success-color); font-weight: 600;">
+            <p style="margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--border-blue); color: var(--success-color); font-weight: 600;">
                 🌻🦋 Thank you for reaching out! We'll get back to you within 24 hours to help create something beautiful together!
             </p>
         `;
@@ -208,12 +221,12 @@ formInputs.forEach(input => {
     
     // Add focus effect
     input.addEventListener('focus', function() {
-        this.style.borderColor = 'var(--primary-color)';
+        this.style.borderColor = 'var(--primary-pink)';
     });
     
     input.addEventListener('blur', function() {
         if (!this.value) {
-            this.style.borderColor = 'var(--border-color)';
+            this.style.borderColor = 'var(--border-blue)';
         }
     });
 });
@@ -228,7 +241,7 @@ window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
     
     if (currentScroll > 100) {
-        navbar.style.boxShadow = '0 4px 20px rgba(96, 165, 250, 0.2)';
+        navbar.style.boxShadow = '0 4px 20px rgba(244, 114, 182, 0.2)';
     } else {
         navbar.style.boxShadow = '0 2px 10px rgba(96, 165, 250, 0.1)';
     }
